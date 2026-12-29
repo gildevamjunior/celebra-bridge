@@ -6,7 +6,8 @@ $obs = Join-Path $root 'build\obs'
 $info = Join-Path $root 'build\bridge.json'
 Remove-Item $info -ErrorAction Ignore
 New-Item -ItemType File -Force "$obs\portable_mode.txt" | Out-Null
-$plug = "$obs\obs-plugins\64bit"
+$plug = "$obs\plugins\celebra-bridge"
+New-Item -ItemType Directory -Force $plug | Out-Null
 Copy-Item "$root\build\celebra-bridge.dll" $plug -Force
 $cfg = "$obs\config\obs-studio"
 New-Item -ItemType Directory -Force "$cfg\basic\profiles\T", "$cfg\basic\scenes" | Out-Null

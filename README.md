@@ -37,7 +37,7 @@ As chaves de transmissão ficam só na memória, e apenas enquanto o destino est
 
 No Windows, com as Build Tools do Visual Studio: `.\build.ps1` e `.\tests\windows.ps1`.
 
-Em Linux, o `Makefile` compila o teste de ponta a ponta. Ele usa o libobs real, sem interface, e servidores RTMP
+Em Linux, o `Makefile` compila o teste de ponta a ponta. Ele usa o libobs real, sem interface, e servidores RTMP locais:
 
 ```
 make linux OBS_SRC=... OBS_BUILD=... FF=...
