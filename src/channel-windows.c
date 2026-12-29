@@ -108,7 +108,22 @@ bool cb_channel_write(cb_channel_t *c, const char *buf, size_t len)
 	}
 	return true;
 }
-void cb_channel_hangup(cb_channel_t *c) { DisconnectNamedPipe(c->pipe); }
+void cb_channel_hangup(cb_channel_t *c)
+{
+	/* DisconnectNamedPipe descarta o que o cliente ainda nao leu: espera, por no maximo 1 s, ele fechar. */
+	char skip[256];
+	OVERLAPPED o = {0};
+	DWORD n = 0;
+	o.hEvent = c->io;
+	ResetEvent(c->io);
+	if (ReadFile(c->pipe, skip, sizeof(skip), NULL, &o) || GetLastError() == ERROR_IO_PENDING) {
+		HANDLE h[2] = {c->stop, c->io};
+		if (WaitForMultipleObjects(2, h, FALSE, 1000) != WAIT_OBJECT_0 + 1)
+			CancelIoEx(c->pipe, &o);
+		GetOverlappedResult(c->pipe, &o, &n, TRUE);
+	}
+	DisconnectNamedPipe(c->pipe);
+}
 void cb_channel_cancel(cb_channel_t *c) { SetEvent(c->stop); }
 void cb_channel_close(cb_channel_t *c)
 {
