@@ -1,0 +1,15 @@
+logLevel: warn
+rtsp: no
+hls: no
+webrtc: no
+srt: no
+moq: no
+rtmp: yes
+rtmpAddress: 127.0.0.1:19350
+pathDefaults:
+  record: yes
+  recordPath: ./rec-%path-%s
+  recordFormat: fmp4
+  recordPartDuration: 200ms
+paths:
+  all_others:
